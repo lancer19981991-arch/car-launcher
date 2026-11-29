@@ -41,6 +41,7 @@ import java.util.concurrent.Executors
 class MainActivity : FlutterActivity() {
 
     private val channelName = "car_launcher/native"
+    private var splashOverlay: SplashOverlay? = null
 
     private var channel: MethodChannel? = null
 
@@ -438,7 +439,7 @@ class MainActivity : FlutterActivity() {
             if (gap >= 5_000L) {
             splashOverlay?.show()
             scheduleAutostartCheck(1_500L)
-             }. else {
+             } else {
             scheduleAutostartCheck(5_000L)
               }
 

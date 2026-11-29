@@ -371,6 +371,9 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
+        splashOverlay = SplashOverlay(applicationContext)
+    splashOverlay?.show()
+
         try {
             registerReceiver(tpmsReceiver, IntentFilter("TPMS_APP_STATE_SEND"))
             registerReceiver(screenOnReceiver, IntentFilter().apply {
@@ -432,8 +435,14 @@ class MainActivity : FlutterActivity() {
             val gap = if (screenOffAt == 0L) Long.MAX_VALUE
                 else android.os.SystemClock.elapsedRealtime() - screenOffAt
             screenOffAt = 0L
-            if (gap >= 20_000L) channel?.invokeMethod("onWake", null)
-            scheduleAutostartCheck(5000L)
+            if (gap >= 5_000L) {
+            splashOverlay?.show()
+            scheduleAutostartCheck(1_500L)
+             }. else {
+            scheduleAutostartCheck(5_000L)
+              }
+
+            
         }
     }
 
@@ -626,6 +635,8 @@ class MainActivity : FlutterActivity() {
         } catch (e: Throwable) {
         }
         backgroundExecutor.shutdown()
+        splashOverlay?.dismissImmediate()
+
         super.onDestroy()
     }
 
